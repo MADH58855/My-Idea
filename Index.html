@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevEnv // Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --terminal-bg: #161b22;
+            --text-color: #58a6ff;
+            --text-muted: #8b949e;
+            --accent-color: #7ee787;
+            --border-color: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .terminal {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--terminal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .terminal-header {
+            background-color: #21262d;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .btn-red { background-color: #ff5f56; }
+        .btn-yellow { background-color: #ffbd2e; }
+        .btn-green { background-color: #27c93f; }
+
+        .title {
+            margin-left: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .terminal-body {
+            padding: 20px;
+            height: 450px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        .command-line {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .output {
+            color: #c9d1d9;
+            margin-bottom: 25px;
+        }
+
+        .system-msg {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--accent-color);
+        }
+
+        a:hover {
+            border-bottom-style: solid;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: var(--text-color);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+            0%, 49% { background-color: var(--text-color); }
+            50%, 100% { background-color: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <div class="terminal-header">
+        <div class="buttons">
+            <div class="btn btn-red"></div>
+            <div class="btn btn-yellow"></div>
+            <div class="btn btn-green"></div>
+        </div>
+        <div class="title">guest@github.io: ~</div>
+    </div>
+    
+    <div class="terminal-body">
+        <p class="system-msg">Initialising portfolio session... Success.</p>
+        <p class="system-msg">Type 'help' to see available commands, or just explore below.</p>
+        <br>
+
+        <div class="command-line">$ cat about_me.md</div>
+        <div class="output">
+            Hello World! I'm a passionate developer specializing in building clean, efficient, and open-source web applications. I love automation, clean code, and experimenting with new tech stacks.
+        </div>
+
+        <div class="command-line">$ neofetch --skills</div>
+        <div class="output">
+            ⚡ <b>Languages:</b> JavaScript, TypeScript, HTML5, CSS3, Python<br>
+            🛠️ <b>Frameworks:</b> React, Next.js, Node.js<br>
+            📦 <b>Tools:</b> Git, GitHub Actions, Docker, VS Code
+        </div>
+
+        <div class="command-line">$ ls projects/</div>
+        <div class="output">
+            📁 <a href="https://github.com/MADH58855/project1" target="_blank">E-Commerce-API</a> - A robust REST API built with Node & Express.<br>
+            📁 <a href="https://github.com/MADH58855/project2" target="_blank">Weather-Dashboard</a> - Real-time weather forecasting app using JavaScript.<br>
+            📁 <a href="https://github.com/MADH58855/project3" target="_blank">Dotfiles</a> - My personal Linux/MacOS configuration setups.
+        </div>
+
+        <div class="command-line">$ curl contact_info</div>
+        <div class="output">
+            📧 Email: <a href="mailto: madhvendrapratap9@gmail.com">madhvendrapratap9@gmail.com</a><br>
+            🐙 GitHub: <a href="https://github.com/MADH58855 " target="_blank">github.com/MADH58855</a><br>
+            💼 LinkedIn: <a href="https://linkedin.com/in/madhvendra" target="_blank">linkedin.com/in/madhvendra</a>
+        </div>
+
+        <div class="command-line">$ <span id="interactive-text"></span><span class="cursor"></span></div>
+    </div>
+</div>
+
+<script>
+    // Subtle typing effect simulation for the active cursor line
+    const words = ["echo 'Thanks for visiting!'", "clear", "exit"];
+    let i = 0;
+    let timer;
+
+    function typingEffect() {
+        let word = words[i].split("");
+        var loopTyping = function() {
+            if (word.length > 0) {
+                document.getElementById('interactive-text').innerHTML += word.shift();
+            } else {
+                setTimeout(deletingEffect, 2000);
+                return false;
+            }
+            timer = setTimeout(loopTyping, 150);
+        };
+        loopTyping();
+    }
+
+    function deletingEffect() {
+        let word = words[i].split("");
+        var loopDeleting = function() {
+            if (word.length > 0) {
+                word.pop();
+                document.getElementById('interactive-text').innerHTML = word.join("");
+            } else {
+                if (words.length > (i + 1)) {
+                    i++;
+                } else {
+                    i = 0;
+                }
+                setTimeout(typingEffect, 500);
+                return false;
+            }
+            timer = setTimeout(loopDeleting, 100);
+        };
+        loopDeleting();
+    }
+
+    typingEffect();
+</script>
+
+</body>
+</html>
+
